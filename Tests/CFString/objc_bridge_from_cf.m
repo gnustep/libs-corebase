@@ -33,9 +33,9 @@ void testEquals(void)
 	NSString* str = @"Hello";
 	CFStringRef cstr = CFSTR("Hello");
 	
-	PASS_CF([str isEqual: cstr], "isEqual works #1");
-	PASS_CF([cstr isEqual: str], "isEqual works #2");
-	PASS_CF([str hash] == [cstr hash], "hashes are equal");
+	PASS_CF([str isEqual: (id)cstr], "isEqual works #1");
+	PASS_CF([(id)cstr isEqual: str], "isEqual works #2");
+	PASS_CF([str hash] == [(id)cstr hash], "hashes are equal");
 }
 
 void testCaseTransformations(void)

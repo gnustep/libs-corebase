@@ -28,15 +28,15 @@ void refcounting_tests(void)
     "Release has no effect of constant string.");
   
   str2 = CFStringCreateWithBytes (NULL, "Test2", 6, kCFStringEncodingASCII, 0);
-  [str2 retain];
-  retainCount = [str2 retainCount];
+  [(id)str2 retain];
+  retainCount = [(id)str2 retainCount];
   PASS_CF (retainCount == 2 || retainCount == NSUIntegerMax,
     "CFStringRef instances accept -retain method calls");
 }
 
 void basic_ops(void)
 {
-	NSString* str = [NSString stringWithString: CFSTR("Hello world!")];
+	NSString* str = [NSString stringWithString: (NSString *)CFSTR("Hello world!")];
 
 	PASS_CF([str isEqual: @"Hello world!"],
 		"NSString stringWithString accepts a CFStringRef");
