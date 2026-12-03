@@ -16,7 +16,7 @@ int main (void)
   CFStringAppendCharacters (mut, notNormalized, 1);
 
   CFStringNormalize(mut, kCFStringNormalizationFormD);
-  processed = CFStringGetCharactersPtr(mut);
+  processed = (UniChar *)CFStringGetCharactersPtr(mut);
 
   printf("first char: %04x\n", *processed);
 
@@ -26,7 +26,7 @@ int main (void)
 
   nsmut = [[NSString stringWithCharacters: notNormalized
                                    length: 1] mutableCopy];
-  CFStringNormalize(nsmut, kCFStringNormalizationFormD);
+  CFStringNormalize((CFMutableStringRef)nsmut, kCFStringNormalizationFormD);
 
   PASS_CF ([nsmut length] == 2, "Correct char count");
   PASS_CF ([nsmut characterAtIndex: 0] == normalized[0],
